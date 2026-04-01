@@ -1,0 +1,186 @@
+:root {
+  /* Color tokens from Figma variables */
+  --sds-color-text-default-default: #1e1e1e;
+  --sds-color-text-default-secondary: #757575;
+  --sds-color-text-default-tertiary: #b3b3b3;
+  --sds-color-border-default-default: #d9d9d9;
+  --sds-color-background-default-default: #ffffff;
+  --sds-color-background-default-secondary: #f5f5f5;
+  --sds-color-background-default-secondary-hover: #e6e6e6;
+  --sds-color-background-default-default-hover: #f5f5f5;
+  --sds-color-background-warning-tertiary: #fffbeb;
+  --sds-color-border-warning-tertiary: #bf6a02;
+  --sds-color-border-warning-default: #522504;
+  --sds-color-text-warning-on-warning-secondary: #682d03;
+  --sds-color-text-warning-on-warning-tertiary: #522504;
+  --sds-color-icon-warning-on-warning-secondary: #682d03;
+  --sds-color-black-100: #0c0c0d0d;
+  --sds-color-black-200: #0c0c0d1a;
+  --sds-color-background-brand-default: #2c2c2c;
+  --sds-color-background-brand-hover: #1e1e1e;
+  --sds-color-border-brand-default: #2c2c2c;
+  --sds-color-text-brand-on-brand: #f5f5f5;
+  --sds-color-icon-brand-on-brand: #f5f5f5;
+  --sds-color-background-neutral-tertiary: #e3e3e3;
+  --sds-color-background-neutral-tertiary-hover: #cdcdcd;
+  --sds-color-text-neutral-default: #303030;
+  --sds-color-border-neutral-default: #303030;
+  --sds-color-border-neutral-secondary: #767676;
+  --sds-color-background-disabled-default: #d9d9d9;
+  --sds-color-border-disabled-default: #b3b3b3;
+  --sds-color-text-disabled-default: #b3b3b3;
+  --sds-color-text-disabled-on-disabled: #b3b3b3;
+  --sds-color-icon-disabled-on-disabled: #b3b3b3;
+  --sds-color-icon-default-default: #1e1e1e;
+  --sds-color-text-brand-on-brand-secondary: #1e1e1e;
+  --sds-color-background-brand-tertiary: #f5f5f5;
+  --sds-color-background-danger-default: #ec221f;
+  --sds-color-background-danger-hover: #c00f0c;
+  --sds-color-background-danger-tertiary-hover: #fdd3d0;
+  --sds-color-border-danger-default: #900b09;
+  --sds-color-border-danger-secondary: #c00f0c;
+  --sds-color-text-danger-default: #900b09;
+  --sds-color-text-danger-on-danger: #fee9e7;
+
+  /* Typography tokens from Figma variables */
+  --sds-typography-title-hero-size: 72;
+  --sds-typography-title-hero-font-family: Inter;
+  --sds-typography-title-hero-font-weight: 700;
+  --sds-typography-title-page-size-base: 48;
+  --sds-typography-title-page-font-family: Inter;
+  --sds-typography-title-page-font-weight: 700;
+  --sds-typography-subtitle-size-base: 32;
+  --sds-typography-subtitle-font-family: Inter;
+  --sds-typography-subtitle-font-weight: 400;
+  --sds-typography-heading-size-base: 24;
+  --sds-typography-heading-font-family: Inter;
+  --sds-typography-heading-font-weight: 600;
+  --sds-typography-subheading-size-medium: 20;
+  --sds-typography-subheading-font-family: Inter;
+  --sds-typography-subheading-font-weight: 400;
+  --sds-typography-body-size-medium: 16;
+  --sds-typography-body-size-small: 14;
+  --sds-typography-body-font-family: Inter;
+  --sds-typography-body-font-weight-regular: 400;
+  --sds-typography-body-font-weight-strong: 600;
+  --sds-typography-body-font-style-italic: italic;
+  --sds-typography-code-size-base: 16;
+  --sds-typography-scale-06: 32;
+  --sds-typography-scale-07: 40;
+  --sds-typography-code-font-family: "Roboto Mono";
+  --sds-typography-code-font-weight: 400;
+
+  /* Size tokens from Figma variables */
+  --sds-size-space-200: 8;
+  --sds-size-space-300: 12;
+  --sds-size-space-400: 16;
+  --sds-size-space-800: 32;
+  --sds-size-space-1600: 64;
+  --sds-size-space-600: 24;
+  --sds-size-space-1200: 48;
+  --sds-size-space-4000: 160;
+  --sds-size-space-100: 4;
+  --sds-size-padding-xl: 24;
+  --sds-size-stroke-border: 1;
+  --sds-size-radius-200: 8;
+  --sds-size-radius-400: 16;
+  --sds-size-radius-xl: 24;
+  --sds-size-radius-full: 9999;
+  --sds-size-icon-small: 24;
+  --sds-size-depth-0: 0;
+  --sds-size-depth-100: 4;
+  --sds-size-depth-negative-025: -1;
+  --sds-responsive-device-width: 1200;
+  --sds-responsive-border-width: 1;
+
+  /* Semantic aliases used by Tailwind config */
+  --color-text-default: var(--sds-color-text-default-default);
+  --color-border-default: var(--sds-color-border-default-default);
+  --color-bg-default: var(--sds-color-background-default-default);
+  --color-bg-secondary: var(--sds-color-background-default-secondary);
+  --color-bg-warning-soft: var(--sds-color-background-warning-tertiary);
+  --color-border-warning: var(--sds-color-border-warning-tertiary);
+  --color-bg-brand: var(--sds-color-background-brand-default);
+  --color-bg-brand-hover: var(--sds-color-background-brand-hover);
+  --color-border-brand: var(--sds-color-border-brand-default);
+  --color-text-on-brand: var(--sds-color-text-brand-on-brand);
+  --color-bg-neutral: var(--sds-color-background-neutral-tertiary);
+  --color-bg-neutral-hover: var(--sds-color-background-neutral-tertiary-hover);
+  --color-border-neutral: var(--sds-color-border-neutral-default);
+  --color-text-neutral: var(--sds-color-text-neutral-default);
+  --color-bg-danger: var(--sds-color-background-danger-default);
+  --color-bg-danger-hover: var(--sds-color-background-danger-hover);
+  --color-bg-danger-subtle-hover: var(--sds-color-background-danger-tertiary-hover);
+  --color-border-danger: var(--sds-color-border-danger-secondary);
+  --color-text-on-danger: var(--sds-color-text-danger-on-danger);
+  --color-text-danger: var(--sds-color-text-danger-default);
+  --color-bg-disabled: var(--sds-color-background-disabled-default);
+  --color-border-disabled: var(--sds-color-border-disabled-default);
+  --color-text-disabled: var(--sds-color-text-disabled-on-disabled);
+  --color-text-secondary: var(--sds-color-text-default-secondary);
+  --color-text-tertiary: var(--sds-color-text-default-tertiary);
+  --color-bg-brand-tertiary: var(--sds-color-background-brand-tertiary);
+
+  --font-family-base: var(--sds-typography-body-font-family);
+  --font-family-heading: var(--sds-typography-heading-font-family);
+  --font-family-code: var(--sds-typography-code-font-family);
+
+  --font-size-body-md: calc(var(--sds-typography-body-size-medium) * 1px);
+  --font-size-body-sm: calc(var(--sds-typography-body-size-small) * 1px);
+  --font-size-heading: calc(var(--sds-typography-heading-size-base) * 1px);
+  --font-size-subheading: calc(var(--sds-typography-subheading-size-medium) * 1px);
+  --font-size-title-page: calc(var(--sds-typography-title-page-size-base) * 1px);
+  --font-size-title-hero: calc(var(--sds-typography-title-hero-size) * 1px);
+
+  --space-2: calc(var(--sds-size-space-200) * 1px);
+  --space-3: calc(var(--sds-size-space-300) * 1px);
+  --space-4: calc(var(--sds-size-space-400) * 1px);
+  --space-8: calc(var(--sds-size-space-800) * 1px);
+  --space-16: calc(var(--sds-size-space-1600) * 1px);
+  --space-1: calc(var(--sds-size-space-100) * 1px);
+  --space-6: calc(var(--sds-size-space-600) * 1px);
+  --space-12: calc(var(--sds-size-space-1200) * 1px);
+  --space-40: calc(var(--sds-size-space-4000) * 1px);
+  --button-height-md: 40px;
+  --button-height-sm: 32px;
+  --icon-button-size-md: 44px;
+  --icon-button-size-sm: 36px;
+
+  --radius-sm: calc(var(--sds-size-radius-200) * 1px);
+  --radius-md: calc(var(--sds-size-radius-400) * 1px);
+  --radius-xl: calc(var(--sds-size-radius-xl) * 1px);
+  --radius-full: calc(var(--sds-size-radius-full) * 1px);
+}
+
+.sds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  height: var(--btn-height);
+  padding: 0 var(--btn-px);
+  border-radius: var(--radius-sm);
+  border: var(--sds-size-stroke-border) solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: var(--font-family-base), sans-serif;
+  font-size: var(--btn-font-size);
+  font-weight: var(--sds-typography-body-font-weight-regular);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sds-button:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+}
+
+.sds-button:disabled {
+  cursor: not-allowed;
+}
+
+.sds-button svg {
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  flex-shrink: 0;
+}

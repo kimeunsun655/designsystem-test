@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System Landing</title>
+    <link rel="stylesheet" href="./theme.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--color-bg-default);
+        color: var(--color-text-default);
+        font-family: var(--font-family-base), sans-serif;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        gap: 28px;
+      }
+      .panel {
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        background: var(--color-bg-default);
+      }
+      .hero {
+        background: linear-gradient(135deg, #10110c 0%, #161711 100%);
+        color: var(--sds-color-text-brand-on-brand);
+        min-height: 220px;
+        display: grid;
+        align-content: center;
+        gap: 10px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .props {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .props label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .props input[type="text"] {
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-sm);
+      }
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+      .token-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 16px;
+        margin-top: 12px;
+      }
+      .token-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        background: var(--color-bg-secondary);
+        font-size: 13px;
+      }
+      .swatch {
+        width: 28px;
+        height: 18px;
+        border: 1px solid var(--color-border-default);
+        border-radius: 4px;
+      }
+      .input {
+        height: 40px;
+        width: 320px;
+        border-radius: var(--radius-sm);
+        border: var(--sds-size-stroke-border) solid var(--sds-color-border-default-default);
+        background: var(--sds-color-background-default-default);
+        color: var(--sds-color-text-default-default);
+        padding: 0 12px;
+      }
+      .input.error {
+        border-color: var(--sds-color-border-danger-default);
+      }
+      .input.disabled {
+        background: var(--sds-color-background-disabled-default);
+        border-color: var(--sds-color-border-disabled-default);
+        color: var(--sds-color-text-disabled-default);
+      }
+      .header-footer {
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .small-note {
+        color: var(--color-text-secondary);
+        font-size: 13px;
+      }
+      .preview {
+        margin-top: 14px;
+        border: 1px dashed var(--color-border-default);
+        border-radius: var(--radius-sm);
+        padding: 12px;
+      }
+      .preview + .preview {
+        margin-top: 10px;
+      }
+      .group {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--color-bg-secondary);
+        border: 1px solid var(--color-border-default);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="panel hero">
+        <span class="chip">Figma -> Tokens -> Components</span>
+        <h1>Design System Landing</h1>
+        <p>현재까지 만든 `theme.css/theme.js` 토큰과 컴포넌트 상태를 한 페이지에서 확인합니다.</p>
+      </section>
+
+      <section class="panel stack">
+        <h2>Interactive Button (props)</h2>
+        <div class="props">
+          <label>label <input id="propLabel" type="text" value="Button" /></label>
+          <label>icon <input id="propIcon" type="checkbox" /></label>
+          <label>disabled <input id="propDisabled" type="checkbox" /></label>
+          <label>icon only <input id="propIconOnly" type="checkbox" /></label>
+          <label>size
+            <select id="propSize">
+              <option value="medium">medium</option>
+              <option value="small">small</option>
+            </select>
+          </label>
+          <label>variant
+            <select id="propVariant">
+              <option>primary</option>
+              <option>neutral</option>
+              <option>subtle</option>
+              <option>danger</option>
+              <option>danger-subtle</option>
+            </select>
+          </label>
+        </div>
+        <div class="preview">
+          <div id="interactiveButton"></div>
+        </div>
+        <div class="preview">
+          <h3 style="font-size:14px;">Button Group align</h3>
+          <div class="props" style="margin-top:8px;">
+            <label>align
+              <select id="propAlign">
+                <option value="start">start</option>
+                <option value="center">center</option>
+                <option value="end">end</option>
+                <option value="justify">justify</option>
+                <option value="stack">stack</option>
+              </select>
+            </label>
+          </div>
+          <div id="interactiveButtonGroup" class="group" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <h2>Input Field Variants</h2>
+        <div class="row">
+          <input class="input" value="Default value" />
+          <input class="input error" value="Error state" />
+          <input class="input disabled" value="Disabled state" disabled />
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <h2>Selected Section Components</h2>
+        <div class="header-footer">
+          <strong>Header Desktop</strong>
+          <span>Home / Docs / Contact</span>
+        </div>
+        <div class="header-footer" style="background: var(--color-bg-brand-tertiary);">
+          <strong>Header Mobile</strong>
+          <span>Menu</span>
+        </div>
+        <div class="header-footer">
+          <strong>Footer</strong>
+          <span>Privacy / Terms / Support</span>
+        </div>
+        <div class="row">
+          <div class="panel" style="flex: 1; min-width: 240px; background: var(--color-bg-secondary);">Card A</div>
+          <div class="panel" style="flex: 1; min-width: 240px; background: var(--color-bg-secondary);">Card B</div>
+          <div class="panel" style="flex: 1; min-width: 240px; background: var(--color-bg-secondary);">Card C</div>
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <h2>Token Preview</h2>
+        <div id="colorTokens" class="token-grid"></div>
+        <div id="typeTokens" class="token-grid"></div>
+        <div id="sizeTokens" class="token-grid"></div>
+      </section>
+    </main>
+
+    <script src="./showcase.js"></script>
+  </body>
+  </html>
